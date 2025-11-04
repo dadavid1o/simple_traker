@@ -1,0 +1,1 @@
+bash<br>#!/bin/bash<br># Активируем виртуальное окружение<br>source .venv/bin/activate<br># Запускаем скрипт Python в фоновом режиме, отсоединяя его от терминала (nohup)<br># Вывод перенаправляется в nohup.out, а процесс - в фон (&)<br>nohup python -m simple_tracker.main > nohup.out 2>&1 &<br>
