@@ -24,7 +24,18 @@ def main():
         
         t.increment() 
         
-        print(f"Итерация {iteration}. {t}") 
+        print("-" * 30)
+        print(f"Итерация {iteration}. Всего точек: {len(t.data)}") 
+        
+        latest_data = t.data[-5:]
+        print(f"Последние 5 значений: {latest_data}")
+        
+        min_val = t.get_min_value()
+        max_val = t.get_max_value()
+        avg_val = t.get_average()
+        
+        print(f"Статистика: MIN={min_val}, MAX={max_val}, AVG={avg_val}")
+        print("-" * 30)
         
         if iteration % 5 == 0:
             t.save_to_file()
