@@ -1,22 +1,36 @@
 import time
 
-from simple_tracker.tracker import Tracker
+from simple_tracker.analyzer import Analyzer
 
 
 def read_interval():
     with open('config/config.txt', 'r') as f:
         for line in f:
-            key, value = line.strip().split(' = ')
-            if key == 'interval':
-                return int(value)
-
+            line = line.strip()
+            if '=' in line:
+                key, value = line.split('=', 1)
+                if key.strip() == 'interval':
+                    return int(value.strip())
+    return 2 
 def main():
-    t = Tracker()
+    t = Analyzer() 
     interval = read_interval()
+    
+    print(f"Анализатор запущен. Интервал: {interval} сек.")
+
+    iteration = 0
     while True:
-        t.increment()
-        t.save_to_file()
-        print(t)
+        iteration += 1
+        
+        t.increment() 
+        
+        print(f"Итерация {iteration}. {t}") 
+        
+        if iteration % 5 == 0:
+            t.save_to_file()
+        
+        if iteration % 20 == 0:
+            t.reset()
 
         time.sleep(interval)
 
